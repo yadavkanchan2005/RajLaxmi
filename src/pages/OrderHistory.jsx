@@ -64,12 +64,12 @@ export default function OrdersHistory() {
     };
 
     return (
-        <div className="flex w-full min-h-screen bg-[#FEFBE9]">
-            <Sidebar open={open} setOpen={setOpen} />
-            <div className={`flex-1 p-4 transition-all duration-300 bg-[#FEFBE9]`}>
+        <div className="flex w-full h-screen">
 
-                {/* Header Section */}
-                <div className="flex flex-col">
+            <Sidebar open={open} setOpen={setOpen} />
+            <main className="flex-1 p-4 md:p-6 overflow-y-auto scrollbar-hidden bg-[#FEFBE9]">
+        
+                <div className="flex flex-col bg-[#FEFBE9] gap-4">
                     <div className="flex items-center justify-end gap-2 px-4 py-2 bg-[#FEFBE9] flex-wrap">
                         <Link to='/Gauswarn_Dashboard'
                             className="flex items-center gap-1 bg-[#4B2E2E] text-white px-2 py-1 rounded-md hover:bg-[#3a2222] text-xs sm:text-sm">
@@ -126,8 +126,6 @@ export default function OrdersHistory() {
                                 </div>
                             </div>
                         </div>
-
-                        {/* Table of Orders */}
                         <div className="overflow-x-auto">
                             <table className="min-w-full divide-y divide-gray-200">
                                 <thead className="bg-gray-50">
@@ -159,8 +157,6 @@ export default function OrdersHistory() {
                                 </tbody>
                             </table>
                         </div>
-
-                        {/* Pagination */}
                         <div className="mt-2 flex justify-start items-center gap-2 text-xs">
                             <button
                                 className={`px-2 py-1 rounded-md ${currentPage === 1 ? 'opacity-50 cursor-not-allowed' : ''}`}
@@ -169,7 +165,6 @@ export default function OrdersHistory() {
                             >
                                 &larr;
                             </button>
-
                             {Array.from({ length: totalPages }, (_, i) => i + 1).map(pageNumber => (
                                 <button
                                     key={pageNumber}
@@ -179,7 +174,6 @@ export default function OrdersHistory() {
                                     {pageNumber}
                                 </button>
                             ))}
-
                             <button
                                 className={`px-2 py-2 rounded-md ${currentPage === totalPages ? 'opacity-50 cursor-not-allowed' : ''}`}
                                 onClick={() => setCurrentPage(currentPage + 1)}
@@ -190,7 +184,7 @@ export default function OrdersHistory() {
                         </div>
                     </div>
                 </div>
-            </div>
+            </main>
         </div>
     );
 }

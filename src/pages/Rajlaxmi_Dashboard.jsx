@@ -5,20 +5,16 @@ import Chart from "../components/Chart";
 import OrdersTable from "../components/OrdersTable";
 import Customers from "../components/Customers";
 import Products from "../components/Products";
-import rajlxmi from "../assets/Swap.png"
-import randhir from "../assets/randhir.png"
-
-
+import rajlxmi from "../assets/Swap.png";
+import randhir from "../assets/randhir.png";
 
 export default function Rajlaxmi_Dashboard() {
   const [open, setOpen] = useState(true);
   const [selectedPeriod, setSelectedPeriod] = useState("Last 7 Days");
 
-
   const getDateRange = (period) => {
     const today = new Date();
     const options = { month: 'short', day: 'numeric' };
-
     let startDate;
     let endDate = today.toLocaleDateString('en-US', options);
 
@@ -37,7 +33,6 @@ export default function Rajlaxmi_Dashboard() {
       default:
         startDate = today;
     }
-
     return `${startDate.toLocaleDateString('en-US', options)} – ${endDate}`;
   };
 
@@ -56,15 +51,11 @@ export default function Rajlaxmi_Dashboard() {
   ];
 
   return (
-      <div className="flex w-full bg-[#FEFBE9] min-h-screen">
-          {/* Sidebar */}
-          <Sidebar open={open} setOpen={setOpen} />
-      <div className={`flex-1 p-6 transition-all duration-300 bg-[#FEFBE9] `}>
-
-
-        {/* Header Section  */}
-        <div className="flex flex-col  bg-[#FEFBE9] gap-4">
-
+    <div className="flex w-full h-screen">
+        <Sidebar open={open} setOpen={setOpen} />
+      <div className="flex-1 p-6 overflow-y-auto scrollbar-hidden bg-[#FEFBE9]">
+        {/* Header Section */}
+        <div className="flex flex-col bg-[#FEFBE9] gap-4">
           <div className="flex flex-wrap items-center justify-end gap-3 px-6 py-4 bg-[#FEFBE9] sm:gap-4">
             <Link to='/Gauswarn_Dashboard'
               className="flex items-center gap-1 bg-[#4B2E2E] text-white px-2 py-1 rounded-md hover:bg-[#3a2222] text-xs sm:text-sm">
@@ -80,8 +71,6 @@ export default function Rajlaxmi_Dashboard() {
               <span className="font-medium text-xs sm:text-sm">Randhir Kumar</span>
             </div>
           </div>
-
-
           <div className="w-full flex flex-wrap items-center justify-between gap-2 px-6 py-4 bg-[#FEFBE9] sm:gap-3">
             <h1 className="text-lg font-bold text-gray-800 sm:text-xl">Dashboard</h1>
             <div className="flex flex-wrap items-center gap-2 sm:gap-3">
@@ -102,7 +91,7 @@ export default function Rajlaxmi_Dashboard() {
         </div>
         {/* End of Header Section */}
 
-        <div className="grid grid-cols-1  sm:grid-cols-2 md:grid-cols-4 gap-4 mt-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 mt-6">
           <div className="p-6 rounded-2xl shadow-md flex items-center gap-4 bg-[#B5E2FA]">
             <img src="/user.png" alt="Users" className="w-10 h-10" />
             <div>
@@ -132,18 +121,13 @@ export default function Rajlaxmi_Dashboard() {
             </div>
           </div>
         </div>
-
         <div className="mt-6">
           <Chart />
         </div>
-
-        <div className="mt-5 grid grid-cols-1 md:grid-cols-2 gap-4">
-          {/* Recent Orders */}
+        <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="w-full">
             <OrdersTable orders={orders} />
           </div>
-
-          {/* Top Customers */}
           <div className="w-full">
             <Customers />
           </div>

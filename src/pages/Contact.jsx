@@ -42,31 +42,30 @@ export default function Contact() {
     };
 
     return (
-        <div className="flex w-full min-h-screen h-full bg-[#FEFBE9]">
-    <Sidebar open={open} setOpen={setOpen} />
-    <div className="flex-1 p-4 transition-all duration-300 flex flex-col bg-[#FEFBE9]">
-                {/* Header Section */}
-                <div className="flex flex-col">
-                    <div className="flex items-center justify-end gap-2 px-2 py-1 bg-[#FEFBE9] flex-wrap">
-                        <Link to='/Gauswarn_Dashboard'
-                            className="flex items-center gap-1 bg-[#4B2E2E] text-white px-2 py-1 rounded-md hover:bg-[#3a2222] text-xs sm:text-sm">
-                            <img src={rajlaxmi} alt="Gauswarn_Dashboard" className="w-4 h-4" />
-                            Gauswarn Dashboard
-                        </Link>
-                        <div className="flex items-center gap-1 cursor-pointer">
-                            <img
-                                src={randhir}
-                                alt="Admin"
-                                className="w-6 h-6 rounded-full object-cover"
-                            />
-                            <span className="font-medium text-xs hidden sm:inline">Randhir Kumar</span>
-                        </div>
+        <div className="flex w-full h-screen">
+               <Sidebar open={open} setOpen={setOpen} />
+             <div className="flex-1 p-6 overflow-y-auto scrollbar-hidden bg-[#FEFBE9]">
+                    <div className="flex flex-col">
+                <div className="flex items-center justify-end gap-2 px-2 py-1 bg-[#FEFBE9] flex-wrap">
+                    <Link to='/Gauswarn_Dashboard'
+                        className="flex items-center gap-1 bg-[#4B2E2E] text-white px-2 py-1 rounded-md hover:bg-[#3a2222] text-xs sm:text-sm">
+                        <img src={rajlaxmi} alt="Gauswarn_Dashboard" className="w-4 h-4" />
+                        Gauswarn Dashboard
+                    </Link>
+                    <div className="flex items-center gap-1 cursor-pointer">
+                        <img
+                            src={randhir}
+                            alt="Admin"
+                            className="w-6 h-6 rounded-full object-cover"
+                        />
+                        <span className="font-medium text-xs hidden sm:inline">Randhir Kumar</span>
                     </div>
                 </div>
+            </div>
 
                 {/* Contact Table */}
-                <div className="mt-2 p-3 bg-white rounded-lg shadow-md mb-4">
-                    <div className="bg-[#C5EBAA] rounded-t-lg -mx-3 -mt-3 px-3 py-2">
+                <div className="mt-6 p-6 bg-white rounded-lg shadow-md mb-4">
+                    <div className="bg-[#C5EBAA] rounded-t-lg -mx-6 -mt-6 px-3 py-2">
                         <h2 className="text-sm font-semibold text-gray-800">Contact</h2>
                     </div>
                     <div className="overflow-x-auto mt-3">

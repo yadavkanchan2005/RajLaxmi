@@ -49,11 +49,9 @@ export default function Products() {
     const paginate = (n) => setCurrentPage(n);
 
     return (
-        <div className="flex w-full min-h-screen bg-[#FEFBE9]">
-            <Sidebar open={open} setOpen={setOpen} />
-
-            {/* Main Content */}
-            <main className="flex-1 min-w-0 p-4 md:p-6 overflow-y-auto">
+        <div className="flex w-full h-screen">
+               <Sidebar open={open} setOpen={setOpen} />
+             <div className="flex-1 p-6 overflow-y-auto scrollbar-hidden bg-[#FEFBE9]">
                 {/* Header */}
                 <div className="flex flex-col gap-2">
                     <div className="flex items-center justify-end gap-2 flex-wrap">
@@ -217,7 +215,7 @@ export default function Products() {
                         </div>
                     </div>
                 </section>
-            </main>
+            </div>
         </div>
     );
 }

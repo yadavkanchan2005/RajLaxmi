@@ -61,10 +61,9 @@ const CustomerPage = () => {
 
     return (
 
-        <div className="flex w-full min-h-screen bg-[#FEFBE9]">
-            <Sidebar open={open} setOpen={setOpen} />
-
-            <div className={`flex-1 flex flex-col p-4 transition-all duration-300 overflow-y-auto`}>
+        <div className="flex w-full h-screen">
+               <Sidebar open={open} setOpen={setOpen} />
+             <div className="flex-1 p-6 overflow-y-auto scrollbar-hidden bg-[#FEFBE9]">
 
                 {/* Header Section */}
                 <div className="flex flex-col">

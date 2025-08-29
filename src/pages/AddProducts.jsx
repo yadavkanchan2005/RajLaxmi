@@ -8,7 +8,6 @@ import randhirProfile from '../assets/randhir.png';
 const AddProduct = () => {
     const [open, setOpen] = useState(true);
 
-
     const [productName, setProductName] = useState('');
     const [productPrice, setProductPrice] = useState('');
     const [discountPrice, setDiscountPrice] = useState('');
@@ -22,7 +21,6 @@ const AddProduct = () => {
 
     // Categories list for checkboxes
     const categoriesList = ['Ghee', 'Oil', 'Rice & Wheat', 'Spices & Flours', 'Pulses & Grains'];
-
 
     const handleSubmit = (e) => {
         e.preventDefault();
@@ -68,17 +66,16 @@ const AddProduct = () => {
         const file = e.target.files[0];
         if (file) {
             setProductImage(file);
-
         }
     };
 
     return (
-        <div className="flex w-full min-h-screen bg-[#FEFBE9] font-sans ">
+        <div className="flex w-full h-screen">
             <Sidebar open={open} setOpen={setOpen} />
-            <div className={`flex-1 p-4 transition-all duration-300 ${open ? 'ml-60' : 'ml-20'}`}>
+            <div className="flex-1 p-6 overflow-y-auto scrollbar-hidden bg-[#FEFBE9]">
                 {/* Header Section */}
                 <div className="flex flex-col">
-                    <div className="flex items-center justify-end gap-2 px-2  bg-[#FEFBE9] flex-wrap">
+                    <div className="flex items-center justify-end gap-2 px-2 bg-[#FEFBE9] flex-wrap">
                         <Link to='/Gauswarn_Dashboard'
                             className="flex items-center gap-1 bg-[#4B2E2E] text-white px-2 py-1 rounded-md hover:bg-[#3a2222] text-xs sm:text-sm">
                             <img src={rajlaxmiLogo} alt="Gauswarn_Dashboard" className="w-4 h-4" />
@@ -95,7 +92,6 @@ const AddProduct = () => {
                     </div>
                 </div>
 
-
                 {/* Add Product Content */}
                 <div className="flex items-center mb-6 pl-4">
                     <Link to="/products" className="flex items-center text- gap-2 hover:text-[#3a2222] transition-colors duration-200 text-sm">
@@ -103,11 +99,10 @@ const AddProduct = () => {
                         Back
                     </Link>
                 </div>
-
-                <div className="mt-2 p-3 sm:p-6 bg-white rounded-lg shadow-md mb-4 max-w-4xl mx-auto">
-
-
-                    <h2 className="bg-[#C5EBAA] rounded-t-lg -mx-6 -mt-6 px-5 py-2 ">Product</h2>
+                <div className="mt-2 p-3 bg-white rounded-lg shadow-md mb-4">
+                    <div className="bg-[#C5EBAA] rounded-t-lg -mx-3 -mt-3 px-6 py-2 flex items-center gap-2">
+                        <h2 className="text-sm font-semibold text-gray-800 ml-2">Product</h2>
+                    </div>
 
                     {message && (
                         <div className={`p-3 rounded-md mb-4 text-center ${message.type === 'success' ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`}>
@@ -130,14 +125,14 @@ const AddProduct = () => {
                             </div>
 
                             {/* Product Categories */}
-                            <div className="col-span-1 md:col-span-2 lg:col-span-1  row-span-2">
+                            <div className="col-span-1 md:col-span-2 lg:col-span-1 row-span-2">
                                 <label className="block text-sm font-medium mt-5 text-[#2F3E46]">Product Categories</label>
-                                <div className="mt-1 py-6  px-4  border border-[#E5E7EB] space-y-1 rounded-md  ">
+                                <div className="mt-1 py-6 px-4 border border-[#E5E7EB] space-y-1 rounded-md">
                                     {categoriesList.map(category => (
                                         <label key={category} className="flex items-center py-1 text-xs text-[#2F3E46]">
                                             <input
                                                 type="checkbox"
-                                                className=" rows-5 rounded-md   border-[#EBEBEB] text-[#2F3E46] focus:ring-[#E07A5F]"
+                                                className="rows-5 rounded-md border-[#EBEBEB] text-[#2F3E46] focus:ring-[#E07A5F]"
                                                 value={category}
                                                 checked={productCategories.includes(category)}
                                                 onChange={handleCategoryChange}
@@ -150,13 +145,13 @@ const AddProduct = () => {
 
                             {/* Product Image Upload */}
                             <div className="col-span-1 lg:col-span-2">
-                                <label className="block text-sm font-medium text-[#2F3E46] ">Product Image</label>
-                                <div className="flex flex-col items-center justify-center mt-3 border border-[#E5E7EB] rounded-md  py-6 w-full">
+                                <label className="block text-sm font-medium text-[#2F3E46]">Product Image</label>
+                                <div className="flex flex-col items-center justify-center mt-3 border border-[#E5E7EB] rounded-md py-6 w-full">
                                     <label htmlFor="file-upload" className="relative cursor-pointer text-sm outline-1 outline-offset-6 rounded-sm outline-[#E5E7EB]">
                                         <span>Add Files</span>
                                         <input id="file-upload" name="file-upload" type="file" className="sr-only" onChange={handleImageChange} accept="image/*" />
                                     </label>
-                                    <p className="text-sm text-[#2F3E46] mt-4 ">or drag and drop files</p>
+                                    <p className="text-sm text-[#2F3E46] mt-4">or drag and drop files</p>
                                     {productImage && <p className="text-xs text-gray-500 mt-1">{productImage.name}</p>}
                                 </div>
                             </div>
@@ -217,7 +212,6 @@ const AddProduct = () => {
                                     onChange={(e) => setFreeShipping(e.target.value)}
                                 />
                             </div>
-
                         </div>
 
                         {/* Action Buttons */}

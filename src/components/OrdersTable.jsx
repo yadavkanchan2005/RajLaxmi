@@ -8,7 +8,7 @@ export default function OrdersTable({ orders }) {
       "
     >
       {/* Header */}
-      <div className="bg-[#C5EBAA] px-4 py-3 flex  rounded-t-lg -mx-3 -mt-3 px-3 py-2  mx-auto items-center  justify-between">
+      <div className="bg-[#FEFBE9]px-4 py-3 flex items-center bg-[#C5EBAA] rounded-t-lg -mx-3 -mt-2 px-6 py-2 justify-between">
         <h2 className="font-semibold text-base sm:text-lg">Recent Orders</h2>
       </div>
 

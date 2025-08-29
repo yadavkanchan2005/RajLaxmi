@@ -5,6 +5,8 @@ import randhir from '../assets/randhir.png';
 import Sidebar from '../components/RajlaxmiSidebar';
 import deleteIcon from "../assets/delete.png";
 import Star from '../assets/Star.png';
+import rajesh from '../assets/rajesh.png'
+
 
 const FeedbackCard = ({ name, date, text, rating }) => {
     const renderStars = (starRating) => {
@@ -27,11 +29,11 @@ const FeedbackCard = ({ name, date, text, rating }) => {
         <div className="bg-white p-4 rounded-lg shadow-md border border-gray-200">
             <div className="flex items-center justify-between mb-2">
                 <div className="flex items-center gap-3">
-                    <img src="" alt="Profile" className="w-8 h-8 rounded-full" />
+                    <img src={rajesh} alt="Profile" className="w-8 h-8 rounded-full" />
                     <div>
                         <h4 className="font-semibold text-xs text-[#2F3E46] truncate max-w-[80px] sm:max-w-[120px] lg:max-w-[200px]">
                             {name}
-                        </h4>                        
+                        </h4>
                         <p className="text-gray-500 text-[10px]">{date}</p>
                     </div>
                 </div>
@@ -67,32 +69,31 @@ export default function Feedback() {
 
 
     return (
-        <div className="flex w-full min-h-screen bg-[#FEFBE9]">
-            <Sidebar open={open} setOpen={setOpen} />
-            <div className={`flex-1 p-4 transition-all duration-300 bg-[#FEFBE9]`}>
-
-                {/* Header Section */}
-                <div className="flex flex-col">
-                    <div className="flex items-center justify-end gap-2 px-2 py-1 bg-[#FEFBE9] flex-wrap">
-                        <Link to='/Gauswarn_Dashboard'
-                            className="flex items-center gap-1 bg-[#4B2E2E] text-white px-2 py-1 rounded-md hover:bg-[#3a2222] text-xs sm:text-sm">
-                            <img src={rajlaxmi} alt="Gauswarn_Dashboard" className="w-4 h-4" />
-                            Gauswarn Dashboard
-                        </Link>
-                        <div className="flex items-center gap-1 cursor-pointer">
-                            <img
-                                src={randhir}
-                                alt="Admin"
-                                className="w-6 h-6 rounded-full object-cover"
-                            />
-                            <span className="font-medium text-xs hidden sm:inline">Randhir Kumar</span>
-                        </div>
-                    </div>
-                </div>
-
+       <div className="flex w-full h-screen">
+              <Sidebar open={open} setOpen={setOpen} />
+            <div className="flex-1 p-6 overflow-y-auto scrollbar-hidden bg-[#FEFBE9]">
+                       {/* Header Section */}
+                       <div className="flex flex-col">
+                           <div className="flex items-center justify-end gap-2 px-2  bg-[#FEFBE9] flex-wrap">
+                               <Link to='/Gauswarn_Dashboard'
+                                   className="flex items-center gap-1 bg-[#4B2E2E] text-white px-2 py-1 rounded-md hover:bg-[#3a2222] text-xs sm:text-sm">
+                                   <img src={rajlaxmi} alt="Gauswarn_Dashboard" className="w-4 h-4" />
+                                   Gauswarn Dashboard
+                               </Link>
+                               <div className="flex items-center gap-1 cursor-pointer">
+                                   <img
+                                       src={randhir}
+                                       alt="Admin"
+                                       className="w-6 h-6 rounded-full object-cover"
+                                   />
+                                   <span className="font-medium text-xs hidden sm:inline">Randhir Kumar</span>
+                               </div>
+                           </div>
+                       </div>
+       
 
                 {/* Feedback Section */}
-                <div className="p-3 pt-4 rounded-b-lg grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="p-3 pt-8 rounded-b-lg grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {feedbacks.map((feedback, index) => (
                         <FeedbackCard
                             key={index}

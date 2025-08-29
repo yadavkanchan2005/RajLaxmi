@@ -39,7 +39,7 @@ export default function Customers() {
 
   return (
     <div className="w-full max-w-2xl bg-[#FEFBE9]" >
-      <h2 className="mb-2 font-semibold text-sm sm:text-base px-3 py-2 rounded-md">
+      <h2 className="mb-2  font-semibold text-sm sm:text-base px-3 py-2 rounded-md">
         Top Customers
       </h2>
 

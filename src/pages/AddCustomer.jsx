@@ -13,15 +13,14 @@ export default function AddCustomer() {
 
 
     return (
-        <div className="flex w-full min-h-screen bg-[#FEFBE9]">
+        <div className="flex w-full h-screen">
             <Sidebar open={open} setOpen={setOpen} />
-            <div className={`flex-1 p-4 transition-all duration-300 `}>
-
+            <div className="flex-1 p-6 overflow-y-auto scrollbar-hidden bg-[#FEFBE9]">
                 {/* Header Section */}
                 <div className="flex flex-col">
                     <div className="flex items-center justify-end gap-2 px-2 py-1 bg-[#FEFBE9] flex-wrap">
                         <Link
-                            to="/Gou"
+                            to='/Gauswarn_Dashboard'
                             className="flex items-center gap-1 bg-[#4B2E2E] text-white px-2 py-1 rounded-md hover:bg-[#3a2222] text-xs"
                         >
                             <img src={rajlaxmi} alt="Gauswarn Dashboard" className="w-3 h-3" />
@@ -86,14 +85,15 @@ export default function AddCustomer() {
                                 <input type="text" className="w-full border border-[#E5E7EB] rounded-md px-3 py-2 text-xs" />
                             </div>
 
-                            <div>
-                                <label className="block text-xs text-[#2F3E46] mb-1">Country</label>
-                                <input type="text" className="w-full border border-[#E5E7EB] rounded-md px-3 py-2 text-xs" />
-
-                            </div>
-                            <div>
-                                <label className="block text-xs text-[#2F3E46] mb-1">Code</label>
-                                <input type="text" className="w-full border border-[#E5E7EB] rounded-md px-3 py-2 text-xs" />
+                            <div className="flex justify-end gap-5">
+                                <div>
+                                    <label className="block text-xs text-[#2F3E46] mb-1">Country</label>
+                                    <input type="text" className="w-full border border-[#E5E7EB] rounded-md px-12 py-2 text-xs" />
+                                </div>
+                                <div>
+                                    <label className="block text-xs text-[#2F3E46] mb-1">Code</label>
+                                    <input type="text" className="w-full border border-[#E5E7EB] rounded-md px-12 py-2 text-xs" />
+                                </div>
                             </div>
                             <div>
                                 <label className="block text-xs text-[#2F3E46] mb-1">Phone No.</label>
