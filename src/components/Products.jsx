@@ -40,7 +40,7 @@ export default function Products() {
   ];
   
 
-  return (
+return (
     <div className="mt-5 w-full bg-[#FEFBE9]">
       <h2 className="mb-4 font-semibold text-lg">Top Products</h2>
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
@@ -49,11 +49,13 @@ export default function Products() {
             key={i}
             className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow"
           >
-            <img
-              src={p.img}
-              alt={p.name}
-              className="w-full h-32 object-cover"
-            />
+            <div className="w-full aspect-w-2  aspect-h-2">
+              <img
+                src={p.img}
+                alt={p.name}
+                className="w-full h-full object-cover"
+              />
+            </div>
             <div className="p-3">
               <h3 className="text-sm font-semibold text-gray-800 mb-2">
                 {p.name}

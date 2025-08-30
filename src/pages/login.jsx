@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { ToastContainer, toast } from 'react-toastify';
-
 import bg from "../assets/login.png";
 import logo from "../assets/RL.png";
 
@@ -25,7 +24,7 @@ const LoginScreen = () => {
                 if (dashboard === 'admin1_dashboard') {
                     navigate('/Rajlaxmi_Dashboard');
                 } else if (dashboard === 'admin2_dashboard') {
-                    navigate('/admin1-dashboard');
+                    navigate('/Gauswarn-Dashboard');
                 } else {
                     toast.error("Unauthorized access ", { position: "top-center" });
                 }

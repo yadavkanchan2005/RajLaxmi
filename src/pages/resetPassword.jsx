@@ -1,19 +1,16 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { useNavigate, useLocation } from 'react-router-dom';
-import bg from "../assets/login.png"
-import logo from "../assets/RL.png"
-
+import { ToastContainer, toast } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
+import bg from "../assets/login.png";
+import logo from "../assets/RL.png";
 
 const ResetPassword = () => {
-    const [otp, setOtp] = useState('');
     const [newPassword, setNewPassword] = useState('');
     const [confirmPassword, setConfirmPassword] = useState('');
-    const [error, setError] = useState('');
-    const [message, setMessage] = useState('');
     const navigate = useNavigate();
     const location = useLocation();
-
 
     useEffect(() => {
         console.log("Data from previous page:", location.state);
@@ -21,56 +18,44 @@ const ResetPassword = () => {
         console.log("OTP:", location.state?.otp);
     }, [location]);
 
-
-
     const handleSubmit = async (e) => {
         e.preventDefault();
-        setError('');
-        setMessage('');
 
         if (newPassword.length < 6) {
-            setError("Password must be at least 6 characters long.");
+            toast.error("Password must be at least 6 characters long.", { position: "top-center" });
             return;
         }
         if (newPassword !== confirmPassword) {
-            setError("Passwords do not match.");
+            toast.error("Passwords do not match.", { position: "top-center" });
             return;
         }
 
         try {
-            // Get email and OTP from the previous page's state.
             const email = location.state?.email;
             const otpFromState = location.state?.otp;
 
-            // Log the values before sending the API request
-            console.log("Attempting to reset password with:");
-            console.log("Email:", email);
-            console.log("OTP:", otpFromState);
-            console.log("New Password:", newPassword);
-
             if (!email || !otpFromState) {
-                setError("Email or OTP is missing. Please restart the password reset process.");
+                toast.error("Email or OTP is missing. Please restart the password reset process.", { position: "top-center" });
                 return;
             }
 
-            // Make the API call to reset the password.
             const response = await axios.post('http://localhost:7000/auth/reset-password', {
                 email,
-                otp: otpFromState, // Using the OTP from state
+                otp: otpFromState,
                 newPassword,
                 confirmPassword,
             });
 
-            setMessage(response.data.message);
+            toast.success(response.data.message || "Password reset successful ", { position: "top-center" });
 
-            // Redirect the user to the login page after a successful reset
+            // Redirect to login after success
             setTimeout(() => {
                 navigate('/');
             }, 2000);
 
         } catch (err) {
             console.error("API error:", err.response);
-            setError(err.response?.data?.message || 'Something went wrong. Please try again.');
+            toast.error(err.response?.data?.message || 'Something went wrong. Please try again.', { position: "top-center" });
         }
     };
 
@@ -79,7 +64,7 @@ const ResetPassword = () => {
             className="flex items-center justify-center min-h-screen bg-cover bg-center"
             style={{ backgroundImage: `url(${bg})` }}
         >
-            <div className="w-full lg max-w-sm p-6 space-y-4 rounded-xl shadow-2xl bg-white/30 dark:bg-white-800/30 ">
+            <div className="w-full lg max-w-sm p-6 space-y-4 rounded-xl shadow-2xl bg-white/30">
                 <div className="flex flex-col items-center justify-center space-y-2">
                     <img src={logo} alt="Logo" className="w-20 h-20" />
                     <div className="text-center">
@@ -120,10 +105,10 @@ const ResetPassword = () => {
                         Reset Password
                     </button>
                 </form>
-
-                {error && <p className="text-[#E07A5F] text-xs mt-4 text-center">{error}</p>}
-                {message && <p className="text-green-300 text-xs mt-4 text-center">{message}</p>}
             </div>
+
+            {/* Toast container */}
+            <ToastContainer />
         </div>
     );
 };

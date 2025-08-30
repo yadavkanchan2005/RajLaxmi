@@ -130,22 +130,22 @@ export default function OrdersHistory_Gauswarn() {
                             <table className="min-w-full divide-y divide-gray-200">
                                 <thead className="bg-gray-50">
                                     <tr>
-                                        <th className="px-2 py-2 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">Order ID</th>
-                                        <th className="px-3 py-2 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">Customer Name</th>
-                                        <th className="px-3 py-2 text-center text-xs font-medium text-gray-500 uppercase tracking-wider hidden sm:table-cell">Order Date</th>
-                                        <th className="px-3 py-2 text-center text-xs font-medium text-gray-500 uppercase tracking-wider hidden sm:table-cell">Total Amount</th>
-                                        <th className="px-3 py-2 text-center text-xs font-medium text-gray-500 uppercase tracking-wider hidden sm:table-cell">Payment Status</th>
-                                        <th className="px-3 py-2 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">Order Status</th>
+                                        <th className="px-2 py-2 text-center text-xs font-medium text-gray-500 uppercase tracking-wider whitespace-nowrap ">Order ID</th>
+                                        <th className="px-3 py-2 text-center text-xs font-medium text-gray-500 uppercase tracking-wider whitespace-nowrap ">Customer Name</th>
+                                        <th className="px-3 py-2 text-center text-xs font-medium text-gray-500 uppercase tracking-wider whitespace-nowrap sm:table-cell">Order Date</th>
+                                        <th className="px-3 py-2 text-center text-xs font-medium text-gray-500 uppercase tracking-wider whitespace-nowrap sm:table-cell">Total Amount</th>
+                                        <th className="px-3 py-2 text-center text-xs font-medium text-gray-500 uppercase tracking-wider whitespace-nowrap sm:table-cell">Payment Status</th>
+                                        <th className="px-3 py-2 text-center text-xs font-medium text-gray-500 uppercase tracking-wider whitespace-nowrap">Order Status</th>
                                     </tr>
                                 </thead>
                                 <tbody className="bg-white divide-y divide-gray-200">
                                     {currentOrders.map((order, index) => (
                                         <tr key={index}>
-                                            <td className="px-3 py-2 whitespace-nowrap text-xs text-center font-medium text-gray-900">{order.id}</td>
-                                            <td className="px-3 py-2 whitespace-nowrap text-xs text-center text-gray-500">{order.customer}</td>
-                                            <td className="px-3 py-2 whitespace-nowrap text-xs text-center text-gray-500 hidden sm:table-cell">{order.date}</td>
-                                            <td className="px-3 py-2 whitespace-nowrap text-xs text-center text-gray-500 hidden sm:table-cell">{order.amount}</td>
-                                            <td className="px-3 py-2 whitespace-nowrap text-xs text-center text-gray-500 hidden sm:table-cell">{order.paymentStatus}</td>
+                                            <td className="px-3 py-2 whitespace-nowrap text-xs text-center font-medium text-gray-900 whitespace-nowrap">{order.id}</td>
+                                            <td className="px-3 py-2 whitespace-nowrap text-xs text-center text-gray-500 whitespace-nowrap">{order.customer}</td>
+                                            <td className="px-3 py-2 whitespace-nowrap text-xs text-center text-gray-500 whitespace-nowrap sm:table-cell">{order.date}</td>
+                                            <td className="px-3 py-2 whitespace-nowrap text-xs text-center text-gray-500 whitespace-nowrap sm:table-cell">{order.amount}</td>
+                                            <td className="px-3 py-2 whitespace-nowrap text-xs text-center text-gray-500 whitespace-nowrap sm:table-cell">{order.paymentStatus}</td>
                                             <td className="px-3 py-2 whitespace-nowrap text-xs text-center text-gray-500">
                                                 <span className="flex items-center justify-center gap-1">
                                                     <span className={`w-2 h-2 rounded-full ${getStatusColor(order.orderStatus)}`}></span>

@@ -43,25 +43,25 @@ export default function ContactPage() {
 
     return (
         <div className="flex w-full h-screen">
-               <Sidebar open={open} setOpen={setOpen} />
-             <div className="flex-1 p-6 overflow-y-auto scrollbar-hidden bg-[#FEFBE9]">
-                    <div className="flex flex-col">
-                <div className="flex items-center justify-end gap-2 px-2 py-1 bg-[#FEFBE9] flex-wrap">
-                    <Link to='/Rajlaxmi_Dashboard'
-                        className="flex items-center gap-1 bg-[#4B2E2E] text-white px-2 py-1 rounded-md hover:bg-[#3a2222] text-xs sm:text-sm">
-                        <img src={rajlaxmi} alt="Gauswarn_Dashboard" className="w-4 h-4" />
-                        Rajlaxmi Dashboard
-                    </Link>
-                    <div className="flex items-center gap-1 cursor-pointer">
-                        <img
-                            src={randhir}
-                            alt="Admin"
-                            className="w-6 h-6 rounded-full object-cover"
-                        />
-                        <span className="font-medium text-xs hidden sm:inline">Randhir Kumar</span>
+            <Sidebar open={open} setOpen={setOpen} />
+            <div className="flex-1 p-6 overflow-y-auto scrollbar-hidden bg-[#FEFBE9]">
+                <div className="flex flex-col">
+                    <div className="flex items-center justify-end gap-2 px-2 py-1 bg-[#FEFBE9] flex-wrap">
+                        <Link to='/Rajlaxmi_Dashboard'
+                            className="flex items-center gap-1 bg-[#4B2E2E] text-white px-2 py-1 rounded-md hover:bg-[#3a2222] text-xs sm:text-sm">
+                            <img src={rajlaxmi} alt="Gauswarn_Dashboard" className="w-4 h-4" />
+                            Rajlaxmi Dashboard
+                        </Link>
+                        <div className="flex items-center gap-1 cursor-pointer">
+                            <img
+                                src={randhir}
+                                alt="Admin"
+                                className="w-6 h-6 rounded-full object-cover"
+                            />
+                            <span className="font-medium text-xs hidden sm:inline">Randhir Kumar</span>
+                        </div>
                     </div>
                 </div>
-            </div>
 
                 {/* Contact Table */}
                 <div className="mt-6 p-6 bg-white rounded-lg shadow-md mb-4">
@@ -72,21 +72,21 @@ export default function ContactPage() {
                         <table className="min-w-full divide-y divide-gray-200">
                             <thead className="bg-gray-50">
                                 <tr>
-                                    <th className="p-1 py-1 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">Name</th>
-                                    <th className="p-1 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">Email</th>
-                                    <th className="p-1 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">Phone</th>
-                                    <th className="p-1 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">Subject</th>
-                                    <th className="p-1 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">Message</th>
+                                    <th className="px-3 py-2 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">Name</th>
+                                    <th className="px-3 py-2 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">Email</th>
+                                    <th className="px-3 py-2 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">Phone</th>
+                                    <th className="px-3 py-2 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">Subject</th>
+                                    <th className="px-3 py-2 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">Message</th>
                                 </tr>
                             </thead>
                             <tbody className="bg-white divide-y divide-gray-200">
                                 {currentContacts.map((contact, index) => (
                                     <tr key={index}>
-                                        <td className="p-1 py-2 whitespace-nowrap text-xs text-center text-[#2F3E46]">{contact.name}</td>
-                                        <td className="p-1 py-2 whitespace-nowrap text-xs text-center text-[#2F3E46]">{contact.email}</td>
-                                        <td className="p-1 py-2 whitespace-nowrap text-xs text-center text-[#2F3E46]">{contact.phone}</td>
-                                        <td className="p-1 py-2 whitespace-nowrap text-xs text-center text-[#2F3E46]">{contact.subject}</td>
-                                        <td className="p-1 py-2 whitespace-nowrap text-xs text-center text-[#2F3E46]">{contact.message}</td>
+                                        <td className="px-3 py-2 whitespace-nowrap text-xs text-center text-[#2F3E46]">{contact.name}</td>
+                                        <td className="px-3 py-2 whitespace-nowrap text-xs text-center text-[#2F3E46]">{contact.email}</td>
+                                        <td className="px-3 py-2 whitespace-nowrap text-xs text-center text-[#2F3E46]">{contact.phone}</td>
+                                        <td className="px-3 py-2 whitespace-nowrap text-xs text-center text-[#2F3E46]">{contact.subject}</td>
+                                        <td className="px-3 py-2 whitespace-nowrap text-xs text-center text-[#2F3E46]">{contact.message}</td>
                                     </tr>
                                 ))}
                             </tbody>
